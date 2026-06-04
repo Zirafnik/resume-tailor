@@ -1,0 +1,27 @@
+{
+	"name": "resume-tailor",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"render": "node render/render.js",
+		"build": "npm run render && node render/pdf.js",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Zirafnik/resume-tailor.git"
+	},
+	"keywords": [],
+	"author": "Zirafnik",
+	"license": "ISC",
+	"type": "module",
+	"bugs": {
+		"url": "https://github.com/Zirafnik/resume-tailor/issues"
+	},
+	"homepage": "https://github.com/Zirafnik/resume-tailor#readme",
+	"dependencies": {
+		"handlebars": "^4.7.9",
+		"playwright": "^1.60.0"
+	}
+}

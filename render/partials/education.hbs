@@ -1,0 +1,17 @@
+<section>
+  <h2>Education</h2>
+  {{#each education}}
+  <div class="edu-entry">
+    <div class="row">
+      <span class="institution">{{institution}}</span>
+      {{#if startDate}}
+      <span class="date">{{formatDate startDate}} – {{formatDate endDate}}</span>
+      {{/if}}
+    </div>
+    <div class="row edu-detail">
+      <span>{{studyType}}: {{area}}</span>
+      {{#if score}}<span class="gpa">GPA: {{score}}</span>{{/if}}
+    </div>
+  </div>
+  {{/each}}
+</section>

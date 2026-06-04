@@ -1,0 +1,239 @@
+@font-face {
+	font-family: 'Carlito';
+	src: url('fonts/Carlito-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+}
+@font-face {
+	font-family: 'Carlito';
+	src: url('fonts/Carlito-Bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+}
+@font-face {
+	font-family: 'Carlito';
+	src: url('fonts/Carlito-Italic.ttf') format('truetype');
+	font-weight: 400;
+	font-style: italic;
+}
+@font-face {
+	font-family: 'Carlito';
+	src: url('fonts/Carlito-BoldItalic.ttf') format('truetype');
+	font-weight: 700;
+	font-style: italic;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: Calibri, Carlito, sans-serif;
+	font-size: 11pt;
+	line-height: 1.25;
+	color: #000;
+	background: #fff;
+}
+
+.resume {
+	max-width: 8.5in;
+	margin: 0 auto;
+	padding: 0.39in 0.5in;
+}
+
+/* ── Header ─────────────────────────────────────── */
+header {
+	text-align: center;
+	margin-bottom: 7pt;
+}
+
+h1 {
+	font-size: 28pt;
+	font-weight: bold;
+	letter-spacing: 0.3pt;
+	margin-bottom: 3pt;
+}
+
+.contact {
+	margin-bottom: 5pt;
+}
+
+.contact a {
+	color: #000;
+	text-decoration: underline;
+}
+
+.summary {
+	font-style: italic;
+	text-align: center;
+	line-height: 1.3;
+}
+
+/* ── Sections ────────────────────────────────────── */
+section {
+	margin-bottom: 2pt;
+}
+
+h2 {
+	font-size: 13pt;
+	font-weight: normal;
+	border-bottom: 1.2px solid #000;
+	padding-bottom: 1pt;
+	margin-top: 6pt;
+	margin-bottom: 4pt;
+}
+
+/* ── Shared row layout ───────────────────────────── */
+.row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+
+.date {
+	font-size: 11pt;
+	white-space: nowrap;
+	flex-shrink: 0;
+	margin-left: 8pt;
+}
+
+.company > .row .date,
+.edu-entry > .row .date {
+	font-weight: bold;
+}
+
+/* ── Skills ──────────────────────────────────────── */
+.skills-list {
+	list-style: disc;
+	padding-left: 18pt;
+}
+
+.skills-list li {
+	margin-bottom: 1.5pt;
+}
+
+/* ── Work ────────────────────────────────────────── */
+.company {
+	margin-bottom: 5pt;
+}
+
+.company-name {
+	font-weight: bold;
+	color: #000;
+	text-decoration: none;
+}
+
+.position {
+	font-weight: bold;
+	display: block;
+	margin-top: 1pt;
+}
+
+.role + .role {
+	margin-top: 3pt;
+}
+
+.role .position {
+	display: inline; /* stays inline inside .row */
+}
+
+.role-summary {
+	font-style: italic;
+	margin: 2pt 0;
+}
+
+ul {
+	list-style: disc;
+	padding-left: 18pt;
+	margin-top: 2pt;
+}
+
+li {
+	margin-bottom: 1.5pt;
+	line-height: 1.25;
+}
+
+.company li {
+	font-size: 10.5pt;
+}
+
+/* ── Projects ────────────────────────────────────── */
+.project {
+	margin-bottom: 5pt;
+}
+
+.project-name {
+	font-weight: bold;
+}
+
+.project-url {
+	color: #000;
+	text-decoration: underline;
+	flex-shrink: 0;
+	margin-left: 8pt;
+}
+
+.project-meta {
+	font-size: 10.5pt;
+	margin-top: 0.5pt;
+	margin-bottom: 2pt;
+}
+
+.project-stack {
+	font-style: italic;
+}
+
+.project-extra {
+	white-space: nowrap;
+	flex-shrink: 0;
+	margin-left: 8pt;
+}
+
+/* ── Education ───────────────────────────────────── */
+.edu-entry {
+	margin-bottom: 4pt;
+}
+
+.institution {
+	font-weight: bold;
+}
+
+.edu-detail {
+	font-size: 10.5pt;
+	margin-top: 0.5pt;
+}
+
+.gpa {
+	white-space: nowrap;
+	flex-shrink: 0;
+	margin-left: 8pt;
+}
+
+/* ── Print ───────────────────────────────────────── */
+@media print {
+	@page {
+		size: letter;
+	}
+
+	body {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	.resume {
+		max-width: 100%;
+		padding: 0;
+	}
+
+	a {
+		color: #000;
+	}
+
+	.project-url {
+		text-decoration: underline;
+	}
+}

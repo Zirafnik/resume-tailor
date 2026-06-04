@@ -1,0 +1,55 @@
+<section>
+	<h2>Work Experience</h2>
+	{{#each workGroups}}
+		<div class='company'>
+			<div class='row'>
+				{{#if url}}<a class='company-name' href='{{url}}'>{{name}}</a>{{else}}<span class='company-name'>{{name}}</span>{{/if}}
+				<span class='date'>{{dateRange startDate endDate concurrent}}</span>
+			</div>
+
+			{{! if multirole }}
+			{{#if roles.[1]}}
+				{{#each roles}}
+					<div class='role'>
+						<div class='row'>
+							<span
+								class='position'
+							>{{position}}</span>
+							<span
+								class='date'
+							>{{formatDate
+									startDate
+								}}
+								–
+								{{formatDate
+									endDate
+								}}</span>
+						</div>
+						{{#if summary}}<p
+								class='role-summary'
+							>{{summary}}</p>{{/if}}
+						{{#if highlights}}
+							<ul>{{#each
+									highlights
+								}}<li
+									>{{{this}}}</li>{{/each}}</ul>
+						{{/if}}
+					</div>
+				{{/each}}
+			{{else}}
+				{{#each roles}}
+					<span
+						class='position'
+					>{{position}}</span>
+					{{#if summary}}<p
+							class='role-summary'
+						>{{summary}}</p>{{/if}}
+					{{#if highlights}}
+						<ul>{{#each highlights}}<li
+								>{{{this}}}</li>{{/each}}</ul>
+					{{/if}}
+				{{/each}}
+			{{/if}}
+		</div>
+	{{/each}}
+</section>

@@ -1,0 +1,10 @@
+<header>
+  <h1>{{basics.name}}</h1>
+  <div class="contact">
+    {{basics.email}} | {{basics.phone}}
+    {{#each basics.profiles}} | <a href="https://{{url}}">{{url}}</a>{{/each}}
+  </div>
+  {{#if basics.summary}}
+  <p class="summary">{{basics.summary}}</p>
+  {{/if}}
+</header>

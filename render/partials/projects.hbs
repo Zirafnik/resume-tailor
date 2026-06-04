@@ -1,0 +1,18 @@
+<section>
+  <h2>Projects</h2>
+  {{#each projects}}
+  <div class="project">
+    <div class="row">
+      <span class="project-name">{{name}}</span>
+      <a class="project-url" href="https://{{url}}">{{url}}</a>
+    </div>
+    <div class="row project-meta">
+      <span class="project-stack">{{description}}</span>
+      {{#if extra}}<span class="project-extra">{{extra}}</span>{{/if}}
+    </div>
+    {{#if highlights}}
+    <ul>{{#each highlights}}<li>{{{this}}}</li>{{/each}}</ul>
+    {{/if}}
+  </div>
+  {{/each}}
+</section>
