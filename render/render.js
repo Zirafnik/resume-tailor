@@ -8,7 +8,20 @@ const templatesDir = join(__dirname, 'templates');
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS = [
+	'Jan',
+	'Feb',
+	'Mar',
+	'Apr',
+	'May',
+	'Jun',
+	'Jul',
+	'Aug',
+	'Sep',
+	'Oct',
+	'Nov',
+	'Dec',
+];
 
 function fmtDate(dateStr) {
 	if (!dateStr) return 'Present';
@@ -47,14 +60,25 @@ function loadTemplate(name) {
 	}
 
 	const fontsDir = join(dir, 'fonts');
-	const css = readFileSync(join(dir, 'style.css'), 'utf8')
-		.replace(/url\('fonts\//g, `url('${fontsDir}/`);
+	const css = readFileSync(join(dir, 'style.css'), 'utf8').replace(
+		/url\('fonts\//g,
+		`url('${fontsDir}/`,
+	);
 
-	const compiled = hbs.compile(readFileSync(join(dir, 'resume.hbs'), 'utf8'));
+	const compiled = hbs.compile(
+		readFileSync(join(dir, 'resume.hbs'), 'utf8'),
+	);
+	const config = JSON.parse(
+		readFileSync(join(dir, 'config.json'), 'utf8'),
+	);
 
-	const entry = { compiled, css };
+	const entry = { compiled, css, config };
 	templateCache.set(name, entry);
 	return entry;
+}
+
+export function getTemplateConfig(template = 'original') {
+	return loadTemplate(template).config;
 }
 
 // ── Data prep ─────────────────────────────────────────────────────────────────
@@ -66,7 +90,12 @@ function groupWork(work) {
 		if (last && last.name === job.name) {
 			last.roles.push(job);
 		} else {
-			groups.push({ name: job.name, url: job.url, concurrent: job.concurrent ?? false, roles: [job] });
+			groups.push({
+				name: job.name,
+				url: job.url,
+				concurrent: job.concurrent ?? false,
+				roles: [job],
+			});
 		}
 	}
 	for (const g of groups) {
@@ -80,7 +109,11 @@ function groupWork(work) {
 
 export function render(data, outputPath, template = 'original') {
 	const { compiled, css } = loadTemplate(template);
-	const html = compiled({ ...data, workGroups: groupWork(data.work), css });
+	const html = compiled({
+		...data,
+		workGroups: groupWork(data.work),
+		css,
+	});
 	writeFileSync(outputPath, html, 'utf8');
 	console.log(`Written → ${outputPath}`);
 }
@@ -89,7 +122,17 @@ export function render(data, outputPath, template = 'original') {
 if (import.meta.url === new URL(process.argv[1], 'file://').href) {
 	const template = process.argv[2] ?? 'original';
 	const data = JSON.parse(
-		readFileSync(join(__dirname, '../resumes/masters/resume.master.json'), 'utf8'),
+		readFileSync(
+			join(
+				__dirname,
+				'../resumes/masters/resume.master.json',
+			),
+			'utf8',
+		),
 	);
-	render(data, join(__dirname, '../resumes/generated/resume.html'), template);
+	render(
+		data,
+		join(__dirname, '../resumes/generated/resume.html'),
+		template,
+	);
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { render } from './render.js';
+import { render, getTemplateConfig } from './render.js';
 import { generatePdf } from './pdf.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -39,7 +39,7 @@ export async function buildResume(data, variant = 'us', template = 'original') {
 	const htmlPath = join(generatedDir, `resume-${variant}.html`);
 	const pdfPath = join(generatedDir, `resume-${variant}.pdf`);
 	render(merged, htmlPath, template);
-	await generatePdf(htmlPath, pdfPath);
+	await generatePdf(htmlPath, pdfPath, getTemplateConfig(template).margins);
 }
 
 // Standalone: node render/orchestrator.js [us|eu] [template]

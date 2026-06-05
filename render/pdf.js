@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-export async function generatePdf(htmlPath, pdfPath) {
+export async function generatePdf(htmlPath, pdfPath, margins) {
 	const browser = await chromium.launch();
 	const page = await browser.newPage();
 
@@ -14,12 +14,7 @@ export async function generatePdf(htmlPath, pdfPath) {
 		path: pdfPath,
 		format: 'Letter',
 		printBackground: true,
-		margin: {
-			top: '0.34in',
-			bottom: '0.34in',
-			left: '0.5in',
-			right: '0.5in',
-		},
+		margin: margins,
 	});
 
 	await browser.close();
