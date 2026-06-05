@@ -4,32 +4,11 @@ import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const templatesDir = join(__dirname, 'templates');
 
-// Register partials from partials/ — runs once at module load
-const partialsDir = join(__dirname, 'partials');
-for (const file of readdirSync(partialsDir)) {
-	if (!file.endsWith('.hbs')) continue;
-	const name = basename(file, '.hbs');
-	Handlebars.registerPartial(
-		name,
-		readFileSync(join(partialsDir, file), 'utf8'),
-	);
-}
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
-const MONTHS = [
-	'Jan',
-	'Feb',
-	'Mar',
-	'Apr',
-	'May',
-	'Jun',
-	'Jul',
-	'Aug',
-	'Sep',
-	'Oct',
-	'Nov',
-	'Dec',
-];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 function fmtDate(dateStr) {
 	if (!dateStr) return 'Present';
@@ -39,22 +18,46 @@ function fmtDate(dateStr) {
 	return `${MONTHS[parseInt(match[2]) - 1]} ${match[1]}${expSuffix}`;
 }
 
-Handlebars.registerHelper('formatDate', fmtDate);
-Handlebars.registerHelper('dateRange', (start, end, concurrent) => {
-	const range = `${fmtDate(start)} – ${fmtDate(end)}`;
-	return concurrent === true ? `(${range})` : range;
-});
-Handlebars.registerHelper('joinKeywords', (keywords) => keywords.join(', '));
+function registerHelpers(hbs) {
+	hbs.registerHelper('formatDate', fmtDate);
+	hbs.registerHelper('dateRange', (start, end, concurrent) => {
+		const range = `${fmtDate(start)} – ${fmtDate(end)}`;
+		return concurrent === true ? `(${range})` : range;
+	});
+	hbs.registerHelper('joinKeywords', (keywords) => keywords.join(', '));
+}
 
-const fontsDir = join(__dirname, 'fonts');
-const css = readFileSync(join(__dirname, 'style.css'), 'utf8').replace(
-	/url\('fonts\//g,
-	`url('${fontsDir}/`,
-);
+// ── Template loader (cached per template name) ────────────────────────────────
 
-const template = Handlebars.compile(
-	readFileSync(join(__dirname, 'resume.hbs'), 'utf8'),
-);
+const templateCache = new Map();
+
+function loadTemplate(name) {
+	if (templateCache.has(name)) return templateCache.get(name);
+
+	const dir = join(templatesDir, name);
+	const hbs = Handlebars.create();
+	registerHelpers(hbs);
+
+	for (const file of readdirSync(join(dir, 'partials'))) {
+		if (!file.endsWith('.hbs')) continue;
+		hbs.registerPartial(
+			basename(file, '.hbs'),
+			readFileSync(join(dir, 'partials', file), 'utf8'),
+		);
+	}
+
+	const fontsDir = join(dir, 'fonts');
+	const css = readFileSync(join(dir, 'style.css'), 'utf8')
+		.replace(/url\('fonts\//g, `url('${fontsDir}/`);
+
+	const compiled = hbs.compile(readFileSync(join(dir, 'resume.hbs'), 'utf8'));
+
+	const entry = { compiled, css };
+	templateCache.set(name, entry);
+	return entry;
+}
+
+// ── Data prep ─────────────────────────────────────────────────────────────────
 
 function groupWork(work) {
 	const groups = [];
@@ -63,12 +66,7 @@ function groupWork(work) {
 		if (last && last.name === job.name) {
 			last.roles.push(job);
 		} else {
-			groups.push({
-				name: job.name,
-				url: job.url,
-				concurrent: job.concurrent ?? false,
-				roles: [job],
-			});
+			groups.push({ name: job.name, url: job.url, concurrent: job.concurrent ?? false, roles: [job] });
 		}
 	}
 	for (const g of groups) {
@@ -78,26 +76,20 @@ function groupWork(work) {
 	return groups;
 }
 
-export function render(data, outputPath) {
-	const html = template({
-		...data,
-		workGroups: groupWork(data.work),
-		css,
-	});
+// ── Public API ────────────────────────────────────────────────────────────────
+
+export function render(data, outputPath, template = 'original') {
+	const { compiled, css } = loadTemplate(template);
+	const html = compiled({ ...data, workGroups: groupWork(data.work), css });
 	writeFileSync(outputPath, html, 'utf8');
 	console.log(`Written → ${outputPath}`);
 }
 
-// Standalone: node render/render.js
+// Standalone: node render/render.js [template]
 if (import.meta.url === new URL(process.argv[1], 'file://').href) {
+	const template = process.argv[2] ?? 'original';
 	const data = JSON.parse(
-		readFileSync(
-			join(
-				__dirname,
-				'../resumes/masters/resume.master.json',
-			),
-			'utf8',
-		),
+		readFileSync(join(__dirname, '../resumes/masters/resume.master.json'), 'utf8'),
 	);
-	render(data, join(__dirname, '../resumes/generated/resume.html'));
+	render(data, join(__dirname, '../resumes/generated/resume.html'), template);
 }

@@ -34,19 +34,20 @@ function loadVariant(variant) {
 	}
 }
 
-export async function buildResume(data, variant = 'us') {
+export async function buildResume(data, variant = 'us', template = 'original') {
 	const merged = mergeDeep(data, loadVariant(variant));
 	const htmlPath = join(generatedDir, `resume-${variant}.html`);
 	const pdfPath = join(generatedDir, `resume-${variant}.pdf`);
-	render(merged, htmlPath);
+	render(merged, htmlPath, template);
 	await generatePdf(htmlPath, pdfPath);
 }
 
-// Standalone: node render/orchestrator.js [us|eu]
+// Standalone: node render/orchestrator.js [us|eu] [template]
 if (import.meta.url === new URL(process.argv[1], 'file://').href) {
-	const variant = process.argv[2] ?? 'us';
+	const variant  = process.argv[2] ?? 'us';
+	const template = process.argv[3] ?? 'original';
 	const master = JSON.parse(
 		readFileSync(join(mastersDir, 'resume.master.json'), 'utf8'),
 	);
-	await buildResume(master, variant);
+	await buildResume(master, variant, template);
 }
