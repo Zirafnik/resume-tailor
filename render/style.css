@@ -42,7 +42,7 @@ body {
 .resume {
 	max-width: 8.5in;
 	margin: 0 auto;
-	padding: 0.39in 0.5in;
+	padding: 0.34in 0.5in;
 }
 
 /* ── Header ─────────────────────────────────────── */
@@ -83,7 +83,7 @@ h2 {
 	font-weight: normal;
 	border-bottom: 1.2px solid #000;
 	padding-bottom: 1pt;
-	margin-top: 6pt;
+	margin-top: 5pt;
 	margin-bottom: 4pt;
 }
 
@@ -153,12 +153,16 @@ ul {
 }
 
 li {
-	margin-bottom: 1.5pt;
+	margin-bottom: 2.6pt;
 	line-height: 1.25;
 }
 
 .company li {
 	font-size: 10.5pt;
+}
+
+.company li::marker {
+	font-size: 11pt;
 }
 
 /* ── Projects ────────────────────────────────────── */
